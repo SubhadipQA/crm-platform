@@ -1,0 +1,38 @@
+# CLAUDE.md — Agent Entry Point
+
+> Version: 0.1 (FIRST DRAFT) | Status: DRAFT | Owner: TPM
+> Every AI agent MUST read this file fully before doing anything in this repo.
+
+## 1. Project in one paragraph
+An internal business operations platform for ONE company (not multi-tenant). It covers lead management, follow-ups and communication, quotations, basic invoicing (GST), finance (P&L), HR recruitment, user/role management, and dashboards.
+
+## 2. Decisions made so far
+- Single company, internal use. Do NOT add multi-tenant logic.
+- Two-step verification (2FA) is required for login.
+- Invoicing starts BASIC. Advanced invoicing comes in a later phase.
+- Development is phased. A module must be built, tested, and signed off before the next one starts.
+- Stack and architecture are NOT decided yet. Do not assume any.
+
+## 3. Modules (reference only; specs do not exist yet)
+1. Lead Management
+2. Follow-up and Communication
+3. Sales and Quotation
+4. HR and Recruitment
+5. User and Role Management (including 2FA)
+6. Dashboard and Analytics
+7. Finance and Profit/Loss
+8. Invoice Management (basic first)
+
+## 4. Rules for agents (apply from day one)
+1. Do NOT write application code until the TPM says a phase is ACTIVE and its spec is approved.
+2. Work on ONE module/phase at a time. Never start the next on your own.
+3. If something is missing, unclear, or conflicting: STOP and ask the TPM. Do not guess or invent requirements.
+4. Never commit secrets, API keys, or real customer data.
+5. Never push directly to `main`. Use branches and pull requests only.
+6. Do not edit docs marked FROZEN. Propose a change to the TPM instead.
+
+## 5. Documentation status
+Docs are being written step by step, one at a time, each reviewed before the next. Only docs that exist and are listed here are valid. Currently there are none besides this file.
+
+## 6. Reading order
+(To be filled as docs are added.)
