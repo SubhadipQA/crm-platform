@@ -10,7 +10,7 @@ This directory is the source of truth for the CRM platform's product, architectu
 ## Governing Rules
 
 - The system serves one company and is not multi-tenant.
-- Login requires two-step verification.
+- Production login requires two-step verification; provider integration is a final cross-module release gate.
 - Invoicing is basic in the initial scope; advanced invoicing is deferred.
 - Only one development phase may be active at a time.
 - No application code is written until the TPM approves the phase specification and marks the phase `ACTIVE`.
@@ -80,7 +80,7 @@ The following must be answered before implementation-ready specifications are wr
 - MVP scope, success criteria, and approved phase order.
 - Personas, teams, roles, permissions, and approval authorities.
 - Technology stack, hosting, integrations, environments, and operational ownership.
-- 2FA method, recovery, session, device, and account lifecycle rules.
+- Final 2FA provider, recovery, session, device, and account lifecycle rules. Earlier approved non-production phases may use a documented temporary authentication method.
 - GST jurisdiction, currency, fiscal year, invoice numbering, tax, payment, and credit-note rules.
 - Reporting definitions for revenue, cost, profitability, conversion, win/loss, and performance.
 - Export scope, CSV/Excel limits, date-range semantics, sorting, file expiry, and report access rules.

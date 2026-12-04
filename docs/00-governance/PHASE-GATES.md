@@ -38,3 +38,9 @@ Ensure each module is specified, built, tested, and accepted before the next mod
 ## Enforcement
 
 Only one phase may be `ACTIVE`. A later phase cannot enter implementation while the current phase is incomplete. Any exception requires a written TPM decision and a documented impact assessment.
+
+## Final 2FA Integration Gate
+
+The account and role phase may be built and tested without the third-party 2FA provider integration. The final production release remains blocked until the cross-module 2FA integration is configured, security-tested, and signed off.
+
+The final gate must verify provider configuration through approved secret management, enrollment, recovery, lockout, session behavior, administrator reset, audit events, failure handling, and proof that production login cannot bypass 2FA. This gate is an integration milestone, not permission to skip 2FA.

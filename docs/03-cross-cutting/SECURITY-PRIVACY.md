@@ -7,7 +7,8 @@ Last reviewed: 2026-12-04
 
 ## Mandatory Controls
 
-- Two-step verification is required for every login.
+- Two-step verification is required for every production login. Its provider integration is a final cross-module release gate.
+- Earlier non-production phases may use a documented temporary authentication method with restricted access and no production data.
 - Access must follow least privilege and module-wise authorization.
 - Every privileged, security-sensitive, financial, assignment, and status-changing action must be auditable.
 - Secrets and credentials must be stored outside source control.
@@ -18,7 +19,7 @@ Last reviewed: 2026-12-04
 
 ## Required Design Decisions
 
-The security design must define 2FA method, enrollment, recovery, lockout, device trust, session expiry, administrator reset, password policy, account lifecycle, encryption, key management, audit retention, HR privacy, incident response, and data deletion.
+The final security design must define 2FA method, provider, enrollment, recovery, lockout, device trust, session expiry, administrator reset, password policy, account lifecycle, encryption, key management, audit retention, HR privacy, incident response, and data deletion.
 
 ## Minimum Audit Events
 

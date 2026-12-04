@@ -16,7 +16,7 @@ Internal business operations platform for one company. The system covers lead ma
 - No implementation phase is approved or active.
 - The technology stack and architecture are not yet selected.
 - The system is single-company and not multi-tenant.
-- Login requires two-step verification.
+- Production login requires two-step verification; the third-party integration is completed at the final cross-module release gate.
 - Invoicing is basic in the initial scope.
 
 ## Documentation
