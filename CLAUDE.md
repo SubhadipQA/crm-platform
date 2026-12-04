@@ -32,7 +32,10 @@ An internal business operations platform for ONE company (not multi-tenant). It 
 6. Do not edit docs marked FROZEN. Propose a change to the TPM instead.
 
 ## 5. Documentation status
-Docs are being written step by step, one at a time, each reviewed before the next. Only docs that exist and are listed here are valid. Currently there are none besides this file.
+Docs are being written step by step, one at a time, each reviewed before the next. The project entry point is [README.md](README.md), and the single documentation index is [docs/README.md](docs/README.md). Only documents listed in `docs/README.md` are valid.
 
 ## 6. Reading order
-(To be filled as docs are added.)
+1. Read this file completely.
+2. Read [README.md](README.md).
+3. Read [docs/README.md](docs/README.md) for document status, phase state, reading order, and open decisions.
+4. Read only the task-relevant documents linked by `docs/README.md`.

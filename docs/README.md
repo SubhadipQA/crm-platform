@@ -1,0 +1,89 @@
+# CRM Platform Documentation
+
+Status: DRAFT  
+Owner: TPM  
+Version: 0.1  
+Last reviewed: 2026-12-04
+
+This directory is the source of truth for the CRM platform's product, architecture, security, delivery, testing, and operations documentation.
+
+## Governing Rules
+
+- The system serves one company and is not multi-tenant.
+- Login requires two-step verification.
+- Invoicing is basic in the initial scope; advanced invoicing is deferred.
+- Only one development phase may be active at a time.
+- No application code is written until the TPM approves the phase specification and marks the phase `ACTIVE`.
+- Every phase must be built, tested, and signed off before the next phase starts.
+- Unresolved requirements must be recorded as open decisions, not guessed.
+- Secrets, API keys, and real customer data must not be stored in this repository.
+- Changes use branches and pull requests; direct pushes to `main` are prohibited.
+
+## Document Statuses
+
+- `DRAFT`: being written; not an implementation authority.
+- `IN REVIEW`: awaiting stakeholder review.
+- `APPROVED`: authoritative for its stated scope.
+- `ACTIVE`: the related phase is currently being implemented.
+- `FROZEN`: approved and protected from direct edits; changes require a documented proposal and approval.
+- `DEPRECATED`: replaced or retired; retained for historical traceability.
+
+## Reading Order
+
+1. [Governance policies](00-governance/PHASE-GATES.md), [Git/CI/CD policy](00-governance/GIT-CI-CD.md), and [AI-agent rules](00-governance/AI-AGENTS.md)
+2. [Business requirements](01-product/BRD.md)
+3. [Integration gateway](02-architecture/INTEGRATION-GATEWAY.md)
+4. [Security/privacy baseline](03-cross-cutting/SECURITY-PRIVACY.md) and [reporting/export requirements](03-cross-cutting/REPORTING-EXPORTS.md)
+5. Module specifications are planned; active specifications will be linked from the phase register.
+6. Contracts are planned; phase-specific contracts will be linked from the phase register.
+7. Testing is planned; phase test evidence will be linked from the phase register.
+8. [Operating model](07-operations/OPERATING-MODEL.md)
+9. [Templates](templates/MODULE-SPEC.md), [ADR template](templates/ADR.md), [phase record](templates/PHASE-RECORD.md), and [test evidence](templates/TEST-EVIDENCE.md)
+
+## Phase Register
+
+No phase is currently approved or active. The module order below is provisional and requires TPM approval.
+
+| Phase | Module | Status | Specification | Owner | Sign-off |
+|---|---|---|---|---|---|
+| 1 | User and Role Management | PLANNED | Not written | TBD | TBD |
+| 2 | Lead Management | PLANNED | Not written | TBD | TBD |
+| 3 | Follow-up and Communication | PLANNED | Not written | TBD | TBD |
+| 4 | Sales and Quotation | PLANNED | Not written | TBD | TBD |
+| 5 | Finance and Profit/Loss | PLANNED | Not written | TBD | TBD |
+| 6 | Invoice Management | PLANNED | Not written | TBD | TBD |
+| 7 | HR and Recruitment | PLANNED | Not written | TBD | TBD |
+| 8 | Dashboard and Analytics | PLANNED | Not written | TBD | TBD |
+
+A phase may move to `APPROVED` only after its specification, dependencies, acceptance criteria, and test scenarios are approved. It may move to `ACTIVE` only by explicit TPM decision.
+
+## Document Register
+
+| Document | Status | Owner | Version | Review date |
+|---|---|---|---|---|
+| [Documentation index](README.md) | DRAFT | TPM | 0.1 | 2026-12-04 |
+| [Phase gates](00-governance/PHASE-GATES.md) | DRAFT | TPM | 0.1 | 2026-12-04 |
+| [Git/CI/CD policy](00-governance/GIT-CI-CD.md) | DRAFT | TBD | 0.1 | 2026-12-04 |
+| [AI-agent rules](00-governance/AI-AGENTS.md) | DRAFT | TPM | 0.1 | 2026-12-04 |
+| [Business requirements](01-product/BRD.md) | DRAFT | TPM | 0.1 | 2026-12-04 |
+| [Integration gateway](02-architecture/INTEGRATION-GATEWAY.md) | DRAFT | TBD | 0.1 | 2026-12-04 |
+| [Security and privacy](03-cross-cutting/SECURITY-PRIVACY.md) | DRAFT | TBD | 0.1 | 2026-12-04 |
+| [Reporting and exports](03-cross-cutting/REPORTING-EXPORTS.md) | DRAFT | TBD | 0.1 | 2026-12-04 |
+| [Operating model](07-operations/OPERATING-MODEL.md) | DRAFT | TBD | 0.1 | 2026-12-04 |
+
+Documents become authoritative only when their status is `APPROVED` or `FROZEN` and the relevant decision owner is recorded.
+
+## Open Decisions
+
+The following must be answered before implementation-ready specifications are written:
+
+- MVP scope, success criteria, and approved phase order.
+- Personas, teams, roles, permissions, and approval authorities.
+- Technology stack, hosting, integrations, environments, and operational ownership.
+- 2FA method, recovery, session, device, and account lifecycle rules.
+- GST jurisdiction, currency, fiscal year, invoice numbering, tax, payment, and credit-note rules.
+- Reporting definitions for revenue, cost, profitability, conversion, win/loss, and performance.
+- Export scope, CSV/Excel limits, date-range semantics, sorting, file expiry, and report access rules.
+- Data retention, HR privacy, audit, backup, recovery, availability, and support targets.
+
+These decisions must be recorded in the appropriate document or an ADR before they control implementation.
