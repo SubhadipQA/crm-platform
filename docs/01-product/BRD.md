@@ -2,8 +2,8 @@
 
 Status: DRAFT  
 Owner: TPM  
-Version: 0.1  
-Last reviewed: 2026-12-04
+Version: 0.2
+Last reviewed: 2026-12-08
 
 ## 1. Purpose
 
@@ -16,7 +16,7 @@ Provide one internal platform for managing leads, communication, sales, recruitm
 - Support recruitment from candidate registration through interview and decision.
 - Control access by employee, role, and module.
 - Provide consistent business, sales, recruitment, and financial reporting.
-- Produce GST-enabled basic invoices and track payments and outstanding balances.
+- Produce GST-enabled basic invoices, deliver them by email, and record paid status with the payment date and reference.
 
 ## 3. Capability Requirements
 
@@ -52,9 +52,29 @@ The system shall report sales revenue, expenses, quotation value versus actual s
 
 ### Basic Invoicing
 
-The system shall generate invoices from approved quotations and manually, auto-generate invoice numbers, support company/customer billing details, products/services, quantity, rate, discount, CGST, SGST, IGST, totals, PDF generation, email delivery, invoice statuses, payment tracking, outstanding balances, credit notes, and invoice history.
+#### Initial scope (basic)
 
-Advanced invoicing is outside the initial scope.
+- `INV-BR-001`: The system shall create an invoice from an approved quotation or manually.
+- `INV-BR-002`: The system shall auto-generate an invoice number.
+- `INV-BR-003`: The system shall store company and customer billing details on the invoice.
+- `INV-BR-004`: The system shall support products or services with quantity and rate.
+- `INV-BR-005`: The system shall calculate GST using CGST plus SGST or IGST.
+- `INV-BR-006`: The system shall calculate totals and the final invoice amount.
+- `INV-BR-007`: The system shall generate an invoice PDF.
+- `INV-BR-008`: The system shall send invoices through email.
+- `INV-BR-009`: The system shall support these invoice statuses: Draft, Sent, Paid, and Cancelled.
+- `INV-BR-010`: The system shall mark an invoice as Paid by recording the payment date and payment reference.
+
+#### Deferred (advanced)
+
+The following capabilities are outside the initial invoicing scope and shall be handled in a later phase:
+
+- Credit notes.
+- Partial payments and the Partially Paid status.
+- Outstanding balance tracking.
+- Overdue status and automation.
+- Discounts.
+- Detailed invoice history and recurring invoices.
 
 ## 4. Scope Constraints
 
@@ -63,6 +83,7 @@ Advanced invoicing is outside the initial scope.
 - Two-step verification is mandatory.
 - One approved active phase at a time.
 - External API and webhook traffic must use the approved gateway and security controls.
+- Advanced invoicing capabilities listed in the Deferred section are excluded from the initial scope.
 
 ## 5. Open Business Decisions
 
