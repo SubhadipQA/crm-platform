@@ -8,9 +8,10 @@ An internal business operations platform for ONE company (not multi-tenant). It 
 
 ## 2. Decisions made so far
 - Single company, internal use. Do NOT add multi-tenant logic.
-- Two-step verification (2FA) is required for production login. Its third-party integration is completed as the final cross-module release gate; earlier non-production phases may use a documented temporary authentication method.
+- Two-step verification (2FA) is required for all login. Its third-party integration is completed as the final cross-module release gate; earlier non-production phases may use a documented temporary authentication method.
 - Invoicing starts BASIC. Advanced invoicing comes in a later phase.
 - Development is phased. A module must be built, tested, and signed off before the next one starts.
+- A completed module must be tested, published to its approved environment, marked `PASSED`, and signed off before the next phase starts.
 - Stack and architecture are NOT decided yet. Do not assume any.
 
 ## 3. Modules (reference only; specs do not exist yet)

@@ -11,7 +11,7 @@ Ensure each module is specified, built, tested, and accepted before the next mod
 
 ## Status Flow
 
-`PLANNED` -> `SPEC IN PROGRESS` -> `IN REVIEW` -> `APPROVED` -> `ACTIVE` -> `BUILD COMPLETE` -> `TEST COMPLETE` -> `SIGNED OFF` -> `FROZEN`
+`PLANNED` -> `SPEC IN PROGRESS` -> `IN REVIEW` -> `APPROVED` -> `ACTIVE` -> `BUILD COMPLETE` -> `TEST COMPLETE` -> `PUBLISHED` -> `PASSED` -> `FROZEN`
 
 `BLOCKED`, `REJECTED`, and `DEPRECATED` may be used with a reason and owner.
 
@@ -35,9 +35,16 @@ Ensure each module is specified, built, tested, and accepted before the next mod
 - User and administrator documentation is updated.
 - TPM and required business/technical approvers sign off.
 
+## Passed and Published Gate
+
+- `PUBLISHED` means the tested phase has been deployed or released to the approved target environment using the release process.
+- `PASSED` means the published phase has completed final acceptance review, all required test evidence is linked to the phase record, and TPM sign-off is recorded.
+- The next phase cannot become `ACTIVE` until the current phase is `PUBLISHED`, then `PASSED`, with sign-off recorded.
+- Publication must not change a phase back to implementation without a documented change decision and impact assessment.
+
 ## Enforcement
 
-Only one phase may be `ACTIVE`. A later phase cannot enter implementation while the current phase is incomplete. Any exception requires a written TPM decision and a documented impact assessment.
+Only one phase may be `ACTIVE`. A later phase cannot enter implementation while the current phase is incomplete, untested, or unpublished. Any exception requires a written TPM decision and a documented impact assessment.
 
 ## Final 2FA Integration Gate
 

@@ -90,7 +90,19 @@ The final 2FA integration must define and test:
 - The final production release gate must verify that every production login requires the configured second factor.
 - Provider settings, API keys, and callback configuration must be supplied through approved secret management when the final integration begins.
 
-## 5. Roles, Modules, and Teams
+## 5. Authentication Roadmap
+
+Authentication methods will be introduced in this order:
+
+1. **Credential Auth / Local Auth:** normal work-email and password login, account activation, password reset, session management, and administrator controls.
+2. **Passwordless Auth / OTP Auth:** SMS and/or email one-time-password login, including expiry, retry limits, delivery failure handling, and audit events.
+3. **SSO / OAuth:** later integrations such as Google, Microsoft, SAML, or other approved identity providers.
+
+Credential and OTP authentication are the initial authentication scope. Google, Microsoft, SAML, and other SSO providers are deferred until a later approved integration phase and must not be added by assumption.
+
+OTP authentication must not be treated as the final 2FA release gate unless the approved security design explicitly configures it as a second factor. The final production 2FA integration remains required across the completed modules.
+
+## 6. Roles, Modules, and Teams
 
 The system shall support:
 
@@ -114,7 +126,7 @@ The final permission model must distinguish at least:
 - Manage configuration.
 - View audit or sensitive files.
 
-## 6. Employee Assignment
+## 7. Employee Assignment
 
 The system shall maintain whether an employee is eligible for lead assignment and which team or teams they belong to.
 
@@ -122,7 +134,7 @@ The detailed lead-assignment behavior is owned by the Lead Management specificat
 
 Assignment rules, including automatic distribution, workload balancing, reassignment, absence handling, and manager override, remain open decisions.
 
-## 7. Activity and Audit Tracking
+## 8. Activity and Audit Tracking
 
 The system shall record, at minimum:
 
@@ -134,7 +146,7 @@ The system shall record, at minimum:
 
 Each event must identify the actor, action, target, result, timestamp, and correlation or request identifier where available. The final security design must define retention, access, timezone, immutability, and search requirements.
 
-## 8. Data and Validation
+## 9. Data and Validation
 
 The final data design must define the fields and validation for:
 
@@ -150,7 +162,7 @@ The final data design must define the fields and validation for:
 
 Secrets, passwords, recovery codes, and factor secrets must never be stored in plaintext or committed to source control.
 
-## 9. API and Integration Requirements
+## 10. API and Integration Requirements
 
 Any API or administrative interface must:
 
@@ -163,7 +175,7 @@ Any API or administrative interface must:
 
 No provider-specific identity integration is assumed in this draft.
 
-## 10. Acceptance Criteria
+## 11. Acceptance Criteria
 
 - `USER-AC-001`: An authorized administrator can create an internal user account with the required identity and team information.
 - `USER-AC-002`: An unauthorized user cannot create, modify, suspend, or deactivate accounts.
@@ -175,8 +187,11 @@ No provider-specific identity integration is assumed in this draft.
 - `USER-AC-008`: Sensitive credentials are protected according to the approved security design.
 - `USER-AC-009`: The final production gate rejects release if a production login can bypass configured 2FA.
 - `USER-AC-010`: The final integration test proves approved enrollment, recovery, lockout, session, and administrator-reset behavior.
+- `USER-AC-011`: Credential authentication works in the approved initial environments before OTP or SSO is enabled.
+- `USER-AC-012`: OTP authentication works after its approved integration is enabled, without changing role and permission behavior.
+- `USER-AC-013`: Later SSO providers remain disabled until their individual integration specifications are approved.
 
-## 11. Test Scenarios
+## 12. Test Scenarios
 
 The phase test plan must cover:
 
@@ -189,8 +204,11 @@ The phase test plan must cover:
 - Audit completeness, access control, retention, and tamper-resistance requirements.
 - Regression checks for access to every later module boundary.
 - Security testing for secrets, session handling, rate limits, and sensitive data exposure.
+- Credential authentication tests before OTP enablement.
+- OTP expiry, retry, delivery failure, replay, and audit tests after OTP enablement.
+- Provider-specific SSO tests only when a later SSO integration phase is approved.
 
-## 12. Dependencies and Open Decisions
+## 13. Dependencies and Open Decisions
 
 This specification depends on the following decisions before approval:
 
@@ -203,8 +221,9 @@ This specification depends on the following decisions before approval:
 - Password, session, device, and administrator-reset policy.
 - Technology stack, identity provider, environments, and operational owner.
 - Required availability, recovery, and support targets.
+- Approved order and environment promotion rules for credential auth, OTP auth, and later SSO integrations.
 
-## 13. Approval
+## 14. Approval
 
 - TPM approval:
 - Business approval:

@@ -13,6 +13,7 @@ This directory is the source of truth for the CRM platform's product, architectu
 - Production login requires two-step verification; provider integration is a final cross-module release gate.
 - Invoicing is basic in the initial scope; advanced invoicing is deferred.
 - Only one development phase may be active at a time.
+- A phase must pass testing, be published to its approved environment, then be marked `PASSED` with sign-off before the next phase starts.
 - No application code is written until the TPM approves the phase specification and marks the phase `ACTIVE`.
 - Every phase must be built, tested, and signed off before the next phase starts.
 - Unresolved requirements must be recorded as open decisions, not guessed.
@@ -55,7 +56,7 @@ No phase is currently approved or active. The module order below is provisional 
 | 7 | HR and Recruitment | PLANNED | Not written | TBD | TBD |
 | 8 | Dashboard and Analytics | PLANNED | Not written | TBD | TBD |
 
-A phase may move to `APPROVED` only after its specification, dependencies, acceptance criteria, and test scenarios are approved. It may move to `ACTIVE` only by explicit TPM decision.
+A phase may move to `APPROVED` only after its specification, dependencies, acceptance criteria, and test scenarios are approved. It may move to `ACTIVE` only by explicit TPM decision. After implementation it must become `PUBLISHED`, then `PASSED`, before the next phase is unlocked.
 
 ## Document Register
 
@@ -81,6 +82,8 @@ The following must be answered before implementation-ready specifications are wr
 - Personas, teams, roles, permissions, and approval authorities.
 - Technology stack, hosting, integrations, environments, and operational ownership.
 - Final 2FA provider, recovery, session, device, and account lifecycle rules. Earlier approved non-production phases may use a documented temporary authentication method.
+- Authentication rollout order: credential/local auth first, OTP auth second, and Google/Microsoft/SAML or other SSO later.
+- Exact environment promotion order, including the requested stage/dev sequence and the production-like dev environment definition.
 - GST jurisdiction, currency, fiscal year, invoice numbering, tax, payment, and credit-note rules.
 - Reporting definitions for revenue, cost, profitability, conversion, win/loss, and performance.
 - Export scope, CSV/Excel limits, date-range semantics, sorting, file expiry, and report access rules.

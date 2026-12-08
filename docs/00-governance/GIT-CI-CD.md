@@ -15,3 +15,7 @@ Last reviewed: 2026-12-04
 ## To Be Defined
 
 Branch naming, required reviewers, CI checks, merge strategy, environment promotion, release approval, migration handling, rollback, hotfixes, and deployment ownership require technical-owner approval.
+
+## Environment Promotion
+
+Each completed module must be tested in the approved environment, marked `PASSED`, published through the approved release process, and signed off before the next module begins. The exact order between staging, development, and production, and whether development is a production replica or production-like environment, remain open decisions and must be recorded before implementation.
