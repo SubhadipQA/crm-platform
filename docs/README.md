@@ -2,8 +2,8 @@
 
 Status: DRAFT  
 Owner: TPM  
-Version: 0.1  
-Last reviewed: 2026-12-04
+Version: 0.2
+Last reviewed: 2026-12-08
 
 This directory is the source of truth for the CRM platform's product, architecture, security, delivery, testing, and operations documentation.
 
@@ -35,26 +35,27 @@ This directory is the source of truth for the CRM platform's product, architectu
 2. [Business requirements](01-product/BRD.md)
 3. [Integration gateway](02-architecture/INTEGRATION-GATEWAY.md)
 4. [Security/privacy baseline](03-cross-cutting/SECURITY-PRIVACY.md) and [reporting/export requirements](03-cross-cutting/REPORTING-EXPORTS.md)
-5. Module specifications are planned; active specifications will be linked from the phase register.
-6. Contracts are planned; phase-specific contracts will be linked from the phase register.
-7. Testing is planned; phase test evidence will be linked from the phase register.
+5. [User and Role Management](04-modules/USER-ROLE-MANAGEMENT.md) is the existing DRAFT module specification; other module specifications are planned and not yet created.
+6. Contracts are planned and not yet created; phase-specific contracts will be linked from the phase register.
+7. Testing is planned and not yet created; phase test evidence will be linked from the phase register.
 8. [Operating model](07-operations/OPERATING-MODEL.md)
 9. [Templates](templates/MODULE-SPEC.md), [ADR template](templates/ADR.md), [phase record](templates/PHASE-RECORD.md), and [test evidence](templates/TEST-EVIDENCE.md)
 
 ## Phase Register
 
-No phase is currently approved or active. The module order below is provisional and requires TPM approval.
+No phase is currently approved or active. The phase order below was decided by the TPM and remains DRAFT until the relevant document is approved.
 
 | Phase | Module | Status | Specification | Owner | Sign-off |
 |---|---|---|---|---|---|
-| 1 | User and Role Management | PLANNED | Not written | TBD | TBD |
+| 1 | Foundation: User and Role Management (including authentication, roles, audit log) and the Integration Gateway | PLANNED | [User and Role Management](04-modules/USER-ROLE-MANAGEMENT.md) (DRAFT); [Integration Gateway](02-architecture/INTEGRATION-GATEWAY.md) (DRAFT) | TBD | TBD |
 | 2 | Lead Management | PLANNED | Not written | TBD | TBD |
 | 3 | Follow-up and Communication | PLANNED | Not written | TBD | TBD |
 | 4 | Sales and Quotation | PLANNED | Not written | TBD | TBD |
-| 5 | Finance and Profit/Loss | PLANNED | Not written | TBD | TBD |
-| 6 | Invoice Management | PLANNED | Not written | TBD | TBD |
+| 5 | Invoice Management (basic) | PLANNED | Not written | TBD | TBD |
+| 6 | Finance and Profit/Loss | PLANNED | Not written | TBD | TBD |
 | 7 | HR and Recruitment | PLANNED | Not written | TBD | TBD |
 | 8 | Dashboard and Analytics | PLANNED | Not written | TBD | TBD |
+| 9 | Advanced Invoicing (deferred, not in initial scope) | PLANNED | Not written | TBD | TBD |
 
 A phase may move to `APPROVED` only after its specification, dependencies, acceptance criteria, and test scenarios are approved. It may move to `ACTIVE` only by explicit TPM decision. After implementation it must become `PUBLISHED`, then `PASSED`, before the next phase is unlocked.
 
@@ -62,15 +63,20 @@ A phase may move to `APPROVED` only after its specification, dependencies, accep
 
 | Document | Status | Owner | Version | Review date |
 |---|---|---|---|---|
-| [Documentation index](README.md) | DRAFT | TPM | 0.1 | 2026-12-04 |
+| [Documentation index](README.md) | DRAFT | TPM | 0.2 | 2026-12-08 |
 | [Phase gates](00-governance/PHASE-GATES.md) | DRAFT | TPM | 0.1 | 2026-12-04 |
 | [Git/CI/CD policy](00-governance/GIT-CI-CD.md) | DRAFT | TBD | 0.1 | 2026-12-04 |
 | [AI-agent rules](00-governance/AI-AGENTS.md) | DRAFT | TPM | 0.1 | 2026-12-04 |
-| [Business requirements](01-product/BRD.md) | DRAFT | TPM | 0.1 | 2026-12-04 |
+| [Business requirements](01-product/BRD.md) | DRAFT | TPM | 0.2 | 2026-12-08 |
 | [Integration gateway](02-architecture/INTEGRATION-GATEWAY.md) | DRAFT | TBD | 0.1 | 2026-12-04 |
 | [Security and privacy](03-cross-cutting/SECURITY-PRIVACY.md) | DRAFT | TBD | 0.1 | 2026-12-04 |
 | [Reporting and exports](03-cross-cutting/REPORTING-EXPORTS.md) | DRAFT | TBD | 0.1 | 2026-12-04 |
+| [User and Role Management](04-modules/USER-ROLE-MANAGEMENT.md) | DRAFT | TPM | 0.1 | 2026-12-04 |
 | [Operating model](07-operations/OPERATING-MODEL.md) | DRAFT | TBD | 0.1 | 2026-12-04 |
+| [ADR template](templates/ADR.md) | DRAFT | TBD | 0.1 | YYYY-MM-DD |
+| [Module specification template](templates/MODULE-SPEC.md) | DRAFT | TPM | 0.1 | YYYY-MM-DD |
+| [Phase record template](templates/PHASE-RECORD.md) | DRAFT | TPM | 0.1 | Not specified |
+| [Test evidence template](templates/TEST-EVIDENCE.md) | DRAFT | QA | 0.1 | YYYY-MM-DD |
 
 Documents become authoritative only when their status is `APPROVED` or `FROZEN` and the relevant decision owner is recorded.
 
@@ -79,6 +85,7 @@ Documents become authoritative only when their status is `APPROVED` or `FROZEN` 
 The following must be answered before implementation-ready specifications are written:
 
 - MVP scope, success criteria, and approved phase order.
+- Technology stack and architecture proposal is the next document to be written.
 - Personas, teams, roles, permissions, and approval authorities.
 - Technology stack, hosting, integrations, environments, and operational ownership.
 - Final 2FA provider, recovery, session, device, and account lifecycle rules. Earlier approved non-production phases may use a documented temporary authentication method.
