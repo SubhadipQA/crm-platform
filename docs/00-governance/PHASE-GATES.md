@@ -33,7 +33,8 @@ Ensure each module is specified, built, tested, and accepted before the next mod
 - Open defects and risks have an approved disposition.
 - Migration, rollback, monitoring, and support procedures are documented where applicable.
 - User and administrator documentation is updated.
-- TPM and required business/technical approvers sign off.
+
+Note: Sign-off is recorded at `PASSED` (after `PUBLISHED`), as defined in the gate below.
 
 ## Passed and Published Gate
 

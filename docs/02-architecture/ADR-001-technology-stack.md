@@ -75,9 +75,9 @@ Each item below is intentionally unresolved. The recommendation is not an approv
 
 #### TypeScript vs plain JavaScript
 
-**Status:** OPEN.
+**Status:** CONFIRMED (TPM).
 
-**Recommendation:** TypeScript.
+**Recommendation:** TypeScript (required).
 
 **Alternatives:** Plain JavaScript.
 
@@ -85,9 +85,9 @@ Each item below is intentionally unresolved. The recommendation is not an approv
 
 #### Zod vs Joi for schema validation
 
-**Status:** OPEN.
+**Status:** CONFIRMED (TPM).
 
-**Recommendation:** Zod, used consistently at both frontend and backend boundaries if confirmed compatible with the final application setup.
+**Recommendation:** Zod on both frontend and backend.
 
 **Alternatives:** Joi, or another library proposed in a later decision.
 
@@ -95,9 +95,9 @@ Each item below is intentionally unresolved. The recommendation is not an approv
 
 #### React with Vite (SPA) vs Next.js
 
-**Status:** OPEN.
+**Status:** CONFIRMED (TPM).
 
-**Recommendation:** React with Vite for an internal, login-only application.
+**Recommendation:** React with Vite (SPA), not Next.js.
 
 **Alternatives:** Next.js.
 
@@ -143,15 +143,50 @@ Each item below is intentionally unresolved. The recommendation is not an approv
 
 **Trade-offs:** Object storage can provide durability, scalable retrieval, and controlled access patterns, but requires integration and careful access control. Server disk can simplify early development but complicates scaling, backups, retention, and multi-instance hosting. The decision must align with the security and privacy baseline for controlled access to CVs and invoices, retention rules, audit events for access where required, and environment separation.
 
-#### 2FA approach: TOTP library
+#### Two-step verification approach
 
-**Status:** OPEN.
+**Status:** PARTIALLY CONFIRMED (TPM).
 
-**Recommendation:** Use a standards-compatible TOTP library, subject to security review and the final provider and recovery design.
+**Recommendation:** Phase 1 uses password + email OTP as the two-step verification method.
 
-**Alternatives:** Another second-factor method or provider integration, including OTP or an approved external identity provider, as defined by the security design.
+**Alternatives:** Later phase providers: Microsoft sign-in and/or a third-party OTP provider (phase number is OPEN).
 
-**Trade-offs:** TOTP can support an authenticator-app workflow without requiring a message-delivery provider and can be appropriate for internal users. It requires secure enrollment, protected factor secrets, recovery and backup-code handling, clock-drift tolerance, lockout controls, administrator reset, audit events, and user support procedures. The existing security requirement for production two-step verification and the final cross-module provider gate remain unchanged. The specific library, enrollment model, recovery process, and production provider are open decisions.
+**Trade-offs:** Email OTP avoids introducing a separate two-step verification provider dependency in Phase 1, but depends on email deliverability, introduces OTP resend/rate-limit concerns, and requires careful audit and lockout controls. Later SSO/OTP providers can improve user experience and security posture, but add integration and operational complexity and must be planned as a separate phase.
+
+**TPM decisions required:**
+
+- Which phase number should later providers (Microsoft sign-in and/or third-party OTP provider) belong to?
+
+#### Phase 1 Email OTP (Second Factor) Rules
+
+Status: DRAFT TPM decision record (values below are proposed and require TPM confirmation).
+
+Proposed rules (to confirm):
+
+- OTP expiry: 10 minutes.
+- One-time use: OTP invalidated immediately after successful verification.
+- Max wrong attempts per OTP: 5.
+- Resend limit: 3 resends per 15 minutes per user.
+- Storage: store a hashed OTP value (never store plaintext OTP), with a per-OTP salt, plus expiry timestamp.
+- Audit events: OTP requested, OTP sent (success/failure), OTP verified (success/failure), OTP expired, account temporarily locked due to OTP failures.
+
+TPM confirmation required: confirm or edit the values above.
+
+#### Phase 1 Email OTP Sending (Free Email Service)
+
+Status: OPEN (TPM decision required).
+
+Options (do not select yet):
+
+- **Gmail SMTP (personal mailbox):** easy setup, but may have strict sending limits and throttling, can trigger anti-abuse protections, and may not be acceptable for automated OTP delivery under policy.
+- **Outlook/Office mailbox SMTP:** similar simplicity, but can have throttling, deliverability variability, and policy/operational risk for automated OTP delivery.
+- **Free-tier transactional email provider (e.g., SendGrid):** typically better deliverability and basic delivery telemetry, but free tiers can be limited or change without notice and introduce provider keys/secrets and operational ownership.
+
+Non-production-only option:
+
+- **SMTP capture tool for dev/test:** safe for local and test environments, but not acceptable for real OTP delivery.
+
+TPM decision required: pick one Phase 1 option, and confirm whether Phase 1 must support production-like delivery testing in staging.
 
 #### PDF generation
 
@@ -227,7 +262,7 @@ Each item below is intentionally unresolved. The recommendation is not an approv
 
 - **Boundary erosion:** Direct access to another module's internals or tables could create hidden coupling. Mitigation: define module ownership, public interfaces, review rules, and boundary tests before implementation.
 - **AI-generated inconsistency:** Different agents could introduce competing patterns. Mitigation: confirm the toolchain, establish examples and conventions, require focused reviews, and keep architecture decisions traceable.
-- **Security gaps in authentication and 2FA:** Temporary non-production authentication could leak into production. Mitigation: isolate environments, keep production activation blocked, audit authentication events, and make the final 2FA gate explicit.
+- **Security gaps in authentication and two-step verification:** Temporary non-production authentication could leak into production. Mitigation: isolate environments, keep production activation blocked, audit authentication events, and make the two-step verification gate explicit.
 - **Migration or data-integrity errors:** Schema changes could damage financial, audit, or identity data. Mitigation: review migrations, test rollback and recovery, use transactions, and retain evidence for each phase.
 - **Operational overload:** Jobs, PDF generation, exports, email, and integrations may add hidden infrastructure. Mitigation: decide providers and operational ownership before implementing each capability, and prefer the simplest viable option for the current phase.
 - **Monolith bottlenecks:** A single deployment could become difficult to scale or release. Mitigation: preserve boundaries, monitor module-level behavior, and revisit extraction only with evidence and a separate ADR.
@@ -259,12 +294,31 @@ Each phase must remain independently specified, tested, published, and signed of
 - Confirm pg-boss, BullMQ with Redis, or Graphile Worker, including retry, scheduling, failure handling, and operational ownership.
 - Confirm the managed PostgreSQL provider and region, data location requirements, backup and point-in-time recovery requirements, and connectivity model (including job runner connectivity).
 - Confirm file storage (object storage vs server disk), metadata ownership in PostgreSQL, access control, and retention approach for CVs, invoice PDFs, and uploads.
-- Confirm the 2FA method, TOTP library or provider approach, enrollment, recovery, lockout, session, reset, secret storage, and audit requirements.
+- Confirm the two-step verification method for Phase 1 (password + email OTP) and confirm later provider phase number and approach.
 - Confirm PDF generation, Excel/CSV, and email tools or providers, including gateway boundaries and failure handling.
 - Confirm unit, API/integration, and browser end-to-end testing tools and required evidence.
 - Confirm hosting, environment topology, access controls, deployment, rollback, backup, recovery, monitoring, data protection, and promotion order without assuming a provider.
 - Confirm the Phase 1 specification, dependencies, acceptance criteria, test scenarios, and sign-off responsibilities.
 - Confirm the module boundary rules, shared infrastructure ownership, API and schema versioning rules, and PostgreSQL migration review process.
+
+### TPM Questions (OPEN)
+
+The decisions below are still required. This section lists a recommendation and the key trade-off, but does not choose on the TPM's behalf.
+
+- **Database access layer: Prisma vs Drizzle.** Recommendation: prefer the option that makes module boundaries and migration review easiest for a small team and AI-assisted development. Trade-off: Prisma can be higher-level and convention-driven; Drizzle can be closer to SQL and more explicit.
+- **Job queue: pg-boss vs BullMQ (Redis) vs Graphile Worker.** Recommendation: prefer a PostgreSQL-backed option unless Redis is already an accepted dependency. Trade-off: Redis queues can be strong but add infrastructure; Postgres-backed queues reduce infrastructure but require careful DB load planning.
+- **Hosting and environments.** Recommendation: choose the simplest hosting model that still supports environment separation, secrets, auditability, rollback, and backups. Trade-off: managed platforms reduce ops work but can constrain networking/runtime control.
+- **Managed PostgreSQL provider + region.** Recommendation: choose a provider/region that satisfies data location requirements and supports backups + point-in-time recovery. Trade-off: providers differ in operational control, connectivity, and maturity; avoid provider lock-in by using standard Postgres features.
+- **File storage: object storage vs server disk.** Recommendation: object storage for durability and environment separation. Trade-off: server disk can be simpler early but complicates scaling, backups, and multi-instance hosting.
+- **Testing tools (unit/API/E2E).** Recommendation: pick one coherent toolchain that the team can run locally and in CI with stable fixtures. Trade-off: specialized tools can be stronger but increase conventions and maintenance.
+- **PDF, Excel/CSV, and email tools/providers.** Recommendation: pick tools that meet audit, permission, and rupee-font requirements with predictable operational behavior. Trade-off: in-process libraries reduce dependencies but can increase runtime complexity; external services add provider risk and secret management.
+
+Owners the TPM must name (OPEN):
+
+- Integration Gateway owner.
+- Security owner.
+- Production operations owner.
+- Support owner.
 
 ## Status and Approval
 

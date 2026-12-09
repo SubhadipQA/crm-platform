@@ -7,7 +7,9 @@ Last reviewed: 2026-12-04
 
 ## Mandatory Controls
 
-- Two-step verification is required for every production login. Its provider integration is a final cross-module release gate.
+- Two-step verification is required for every production login.
+- TPM decision (Phase 1): login uses email + password (first factor) plus an OTP sent to the user's email (second factor).
+- Later phases may introduce Microsoft sign-in and/or a third-party OTP provider (phase number is OPEN).
 - Earlier non-production phases may use a documented temporary authentication method with restricted access and no production data.
 - Access must follow least privilege and module-wise authorization.
 - Every privileged, security-sensitive, financial, assignment, and status-changing action must be auditable.
@@ -19,11 +21,11 @@ Last reviewed: 2026-12-04
 
 ## Required Design Decisions
 
-The final security design must define 2FA method, provider, enrollment, recovery, lockout, device trust, session expiry, administrator reset, password policy, account lifecycle, encryption, key management, audit retention, HR privacy, incident response, and data deletion.
+The final security design must define the two-step verification method and any providers, enrollment, recovery, lockout, device trust, session expiry, administrator reset, password policy, account lifecycle, encryption, key management, audit retention, HR privacy, incident response, and data deletion.
 
 ## Minimum Audit Events
 
-At minimum, record login and 2FA events, account and role changes, permission changes, lead assignment, imports, quotation approval, invoice creation/change/status/payment actions, credit notes, exports, integration failures, and administrative access to sensitive files.
+At minimum, record login and two-step verification events (including email OTP events), account and role changes, permission changes, lead assignment, imports, quotation approval, invoice creation/change/status/payment actions, credit notes, exports, integration failures, and administrative access to sensitive files.
 
 ## Open Decisions
 

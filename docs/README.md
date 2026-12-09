@@ -15,7 +15,7 @@ This directory is the source of truth for the CRM platform's product, architectu
 - Only one development phase may be active at a time.
 - A phase must pass testing, be published to its approved environment, then be marked `PASSED` with sign-off before the next phase starts.
 - No application code is written until the TPM approves the phase specification and marks the phase `ACTIVE`.
-- Every phase must be built, tested, and signed off before the next phase starts.
+- Phase status flow is defined in [Phase gates](00-governance/PHASE-GATES.md) and must be applied consistently in all documents.
 - Unresolved requirements must be recorded as open decisions, not guessed.
 - Secrets, API keys, and real customer data must not be stored in this repository.
 - Changes use branches and pull requests; direct pushes to `main` are prohibited.
@@ -33,13 +33,14 @@ This directory is the source of truth for the CRM platform's product, architectu
 
 1. [Governance policies](00-governance/PHASE-GATES.md), [Git/CI/CD policy](00-governance/GIT-CI-CD.md), and [AI-agent rules](00-governance/AI-AGENTS.md)
 2. [Business requirements](01-product/BRD.md)
-3. [Integration gateway](02-architecture/INTEGRATION-GATEWAY.md)
+3. [Technology stack ADR](02-architecture/ADR-001-technology-stack.md) and [integration gateway](02-architecture/INTEGRATION-GATEWAY.md)
 4. [Security/privacy baseline](03-cross-cutting/SECURITY-PRIVACY.md) and [reporting/export requirements](03-cross-cutting/REPORTING-EXPORTS.md)
-5. [User and Role Management](04-modules/USER-ROLE-MANAGEMENT.md) is the existing DRAFT module specification; other module specifications are planned and not yet created.
-6. Contracts are planned and not yet created; phase-specific contracts will be linked from the phase register.
-7. Testing is planned and not yet created; phase test evidence will be linked from the phase register.
-8. [Operating model](07-operations/OPERATING-MODEL.md)
-9. [Templates](templates/MODULE-SPEC.md), [ADR template](templates/ADR.md), [phase record](templates/PHASE-RECORD.md), and [test evidence](templates/TEST-EVIDENCE.md)
+5. [Design system](02-architecture/DESIGN-SYSTEM.md)
+6. [User and Role Management](04-modules/USER-ROLE-MANAGEMENT.md) is the existing DRAFT module specification; other module specifications are planned and not yet created.
+7. Contracts are planned and not yet created; phase-specific contracts will be linked from the phase register.
+8. Testing is planned and not yet created; phase test evidence will be linked from the phase register.
+9. [Operating model](07-operations/OPERATING-MODEL.md)
+10. [Templates](templates/MODULE-SPEC.md), [ADR template](templates/ADR.md), [phase record](templates/PHASE-RECORD.md), and [test evidence](templates/TEST-EVIDENCE.md)
 
 ## Phase Register
 
@@ -68,7 +69,9 @@ A phase may move to `APPROVED` only after its specification, dependencies, accep
 | [Git/CI/CD policy](00-governance/GIT-CI-CD.md) | DRAFT | TBD | 0.1 | 2026-12-04 |
 | [AI-agent rules](00-governance/AI-AGENTS.md) | DRAFT | TPM | 0.1 | 2026-12-04 |
 | [Business requirements](01-product/BRD.md) | DRAFT | TPM | 0.2 | 2026-12-08 |
+| [Technology stack ADR](02-architecture/ADR-001-technology-stack.md) | PROPOSED | TPM | 0.1 | 2026-12-09 |
 | [Integration gateway](02-architecture/INTEGRATION-GATEWAY.md) | DRAFT | TBD | 0.1 | 2026-12-04 |
+| [Design system](02-architecture/DESIGN-SYSTEM.md) | DRAFT | TPM | 0.1 | 2026-12-09 |
 | [Security and privacy](03-cross-cutting/SECURITY-PRIVACY.md) | DRAFT | TBD | 0.1 | 2026-12-04 |
 | [Reporting and exports](03-cross-cutting/REPORTING-EXPORTS.md) | DRAFT | TBD | 0.1 | 2026-12-04 |
 | [User and Role Management](04-modules/USER-ROLE-MANAGEMENT.md) | DRAFT | TPM | 0.1 | 2026-12-04 |
@@ -85,9 +88,8 @@ Documents become authoritative only when their status is `APPROVED` or `FROZEN` 
 The following must be answered before implementation-ready specifications are written:
 
 - MVP scope, success criteria, and approved phase order.
-- Technology stack and architecture proposal is the next document to be written.
 - Personas, teams, roles, permissions, and approval authorities.
-- Technology stack, hosting, integrations, environments, and operational ownership.
+- Technology stack baseline is `PROPOSED` in [ADR-001](02-architecture/ADR-001-technology-stack.md) and pending TPM approval; remaining stack/tooling items are tracked as `OPEN` decisions in that ADR.
 - Final 2FA provider, recovery, session, device, and account lifecycle rules. Earlier approved non-production phases may use a documented temporary authentication method.
 - Authentication rollout order: credential/local auth first, OTP auth second, and Google/Microsoft/SAML or other SSO later.
 - Exact environment promotion order, including the requested stage/dev sequence and the production-like dev environment definition.

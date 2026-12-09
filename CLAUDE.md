@@ -10,9 +10,9 @@ An internal business operations platform for ONE company (not multi-tenant). It 
 - Single company, internal use. Do NOT add multi-tenant logic.
 - Two-step verification (2FA) is required for all login. Its third-party integration is completed as the final cross-module release gate; earlier non-production phases may use a documented temporary authentication method.
 - Invoicing starts BASIC. Advanced invoicing comes in a later phase.
-- Development is phased. A module must be built, tested, and signed off before the next one starts.
-- A completed module must be tested, published to its approved environment, marked `PASSED`, and signed off before the next phase starts.
-- Stack and architecture are NOT decided yet. Do not assume any.
+- Development is phased. Phase status flow is defined in [docs/00-governance/PHASE-GATES.md](docs/00-governance/PHASE-GATES.md) and must be applied consistently.
+- A later phase must not become `ACTIVE` until the current phase is `PUBLISHED`, then `PASSED`, with sign-off recorded.
+- The technology stack baseline is `PROPOSED` in [docs/02-architecture/ADR-001-technology-stack.md](docs/02-architecture/ADR-001-technology-stack.md) and is pending TPM approval. Do not treat it as approved.
 
 ## 3. Modules (reference only; specs do not exist yet)
 1. Lead Management

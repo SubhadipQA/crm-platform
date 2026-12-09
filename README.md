@@ -14,7 +14,7 @@ Internal business operations platform for one company. The system covers lead ma
 
 - Documentation is being established and remains `DRAFT` unless a document says otherwise.
 - No implementation phase is approved or active.
-- The technology stack and architecture are not yet selected.
+- The technology stack baseline is documented as `PROPOSED` in [ADR-001](docs/02-architecture/ADR-001-technology-stack.md) and is pending TPM approval.
 - The system is single-company and not multi-tenant.
 - Production login requires two-step verification; the third-party integration is completed at the final cross-module release gate.
 - Invoicing is basic in the initial scope.
