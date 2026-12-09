@@ -126,6 +126,10 @@ The final permission model must distinguish at least:
 - Manage configuration.
 - View audit or sensitive files.
 
+Draft inputs:
+
+- Proposed roles and owner placeholders are tracked in [Role Matrix and Ownership](ROLE-MATRIX-AND-OWNERS.md) (DRAFT).
+
 ### Role and Permission Matrix (TPM to Fill)
 
 Add one row per role. Do not invent roles until the TPM confirms them.
