@@ -80,6 +80,23 @@ Requirements:
 - Every production login must require the configured second factor.
 - Non-production environments must still use restricted access and must not use production data.
 
+Proposed requirements (TPM confirmation required):
+
+- Production stays blocked until Phase 1 login + email OTP tests pass and the required test evidence is recorded.
+- Define recovery, lockout, session lifetime and idle timeout, administrator reset, password policy, and lost-access procedures before Phase 1 can be approved.
+
+### Proposed Login Security Rules (TPM confirmation required)
+
+The values below are proposed defaults and require TPM confirmation:
+
+- Session lifetime: 8 hours.
+- Idle timeout: 30 minutes.
+- Lockout: lock account for 15 minutes after 10 failed OTP verifications within 30 minutes.
+- Recovery: admin-assisted reset only (no self-service recovery) until a later provider is approved.
+- Administrator reset: admin can force password reset and invalidate active sessions; action must be audited.
+- Password policy: minimum 12 characters; require a mix of upper/lower/number/symbol; forbid reuse of last 5 passwords.
+- Lost-access procedures: documented admin workflow for "lost email access" and "device lost" scenarios, including identity verification steps and audit.
+
 ## 5. Authentication Roadmap
 
 Authentication methods will be introduced in this order:
@@ -132,11 +149,47 @@ Draft inputs:
 
 ### Role and Permission Matrix (TPM to Fill)
 
-Add one row per role. Do not invent roles until the TPM confirms them.
+This table is populated from [Role Matrix and Ownership](ROLE-MATRIX-AND-OWNERS.md) (DRAFT).
+
+Notes:
+
+- "(own)" indicates the record-visibility constraint from the role matrix (own records only).
+- Where the role matrix uses `A` (approve or assign), this table uses `Assign/Reassign` for Leads and `Approve` for Quotations and HR recruitment.
 
 | Role | Module | View | Create | Edit | Delete/Archive | Assign/Reassign | Approve | Send externally | Export | Manage configuration | View audit/sensitive files |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-|  |  |  |  |  |  |  |  |  |  |  |  |
+| Admin | Users and roles | V | C | E | - | - | - | - | - | - | - |
+| Admin | Leads | V | - | - | - | - | - | - | X | - | - |
+| Admin | Follow-up and communication | V | - | - | - | - | - | - | X | - | - |
+| Admin | Quotations | V | - | - | - | - | - | - | X | - | - |
+| Admin | Invoices | V | - | - | - | - | - | - | X | - | - |
+| Admin | Finance and P&L | V | - | - | - | - | - | - | X | - | - |
+| Admin | HR and recruitment (summaries only) | V | - | - | - | - | - | - | X | - | - |
+| Admin | Dashboards and reports (all) | V | - | - | - | - | - | - | X | - | - |
+| Admin | Audit log | V | - | - | - | - | - | - | - | - | V |
+| Sales Manager | Leads | V | C | E | - | A | - | - | X | - | - |
+| Sales Manager | Follow-up and communication | V | C | E | - | - | - | S | - | - | - |
+| Sales Manager | Quotations | V | C | E | - | - | A | S | X | - | - |
+| Sales Manager | Invoices | V | - | - | - | - | - | - | - | - | - |
+| Sales Manager | Dashboards and reports (sales) | V | - | - | - | - | - | - | X | - | - |
+| Sales Executive | Leads (own) | V (own) | C | E (own) | - | - | - | - | - | - | - |
+| Sales Executive | Follow-up and communication (own) | V (own) | C | E (own) | - | - | - | S | - | - | - |
+| Sales Executive | Quotations (own) | V (own) | C | E (own) | - | - | - | S | - | - | - |
+| Sales Executive | Dashboards and reports (own) | V (own) | - | - | - | - | - | - | - | - | - |
+| HR | HR and recruitment | V | C | E | - | - | A | - | X | - | - |
+| HR | Candidate CVs (sensitive) | V | - | - | - | - | - | - | - | - | V |
+| HR | Dashboards and reports (HR) | V | - | - | - | - | - | - | X | - | - |
+| Finance | Quotations | V | - | - | - | - | - | - | - | - | - |
+| Finance | Invoices | V | C | E | - | - | - | S | X | - | - |
+| Finance | Finance and P&L | V | C | E | - | - | - | - | X | - | - |
+| Finance | Dashboards and reports (finance) | V | - | - | - | - | - | - | X | - | - |
+| Management (view only) | Leads | V | - | - | - | - | - | - | - | - | - |
+| Management (view only) | Follow-up and communication | V | - | - | - | - | - | - | - | - | - |
+| Management (view only) | Quotations | V | - | - | - | - | - | - | - | - | - |
+| Management (view only) | Invoices | V | - | - | - | - | - | - | - | - | - |
+| Management (view only) | Finance and P&L | V | - | - | - | - | - | - | - | - | - |
+| Management (view only) | HR and recruitment (summaries only) | V | - | - | - | - | - | - | - | - | - |
+| Management (view only) | Dashboards and reports | V | - | - | - | - | - | - | X | - | - |
 
 ## 7. Employee Assignment
 

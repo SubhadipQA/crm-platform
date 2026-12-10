@@ -8,7 +8,9 @@ An internal business operations platform for ONE company (not multi-tenant). It 
 
 ## 2. Decisions made so far
 - Single company, internal use. Do NOT add multi-tenant logic.
-- Two-step verification (2FA) is required for all login. Its third-party integration is completed as the final cross-module release gate; earlier non-production phases may use a documented temporary authentication method.
+- Two-step verification is required for all login.
+- Phase 1 decision: login uses email + password (first factor) plus an OTP sent to the user's email (second factor).
+- Later providers (phase number OPEN): Microsoft sign-in and/or a third-party OTP provider.
 - Invoicing starts BASIC. Advanced invoicing comes in a later phase.
 - Development is phased. Phase status flow is defined in [docs/00-governance/PHASE-GATES.md](docs/00-governance/PHASE-GATES.md) and must be applied consistently.
 - A later phase must not become `ACTIVE` until the current phase is `PUBLISHED`, then `PASSED`, with sign-off recorded.
@@ -19,7 +21,7 @@ An internal business operations platform for ONE company (not multi-tenant). It 
 2. Follow-up and Communication
 3. Sales and Quotation
 4. HR and Recruitment
-5. User and Role Management (including 2FA)
+5. User and Role Management (including two-step verification)
 6. Dashboard and Analytics
 7. Finance and Profit/Loss
 8. Invoice Management (basic first)

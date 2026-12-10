@@ -10,7 +10,7 @@ This directory is the source of truth for the CRM platform's product, architectu
 ## Governing Rules
 
 - The system serves one company and is not multi-tenant.
-- Production login requires two-step verification; provider integration is a final cross-module release gate.
+- Production login requires two-step verification (Phase 1: password + email OTP). Later providers are a separate phase decision.
 - Invoicing is basic in the initial scope; advanced invoicing is deferred.
 - Only one development phase may be active at a time.
 - A phase must pass testing, be published to its approved environment, then be marked `PASSED` with sign-off before the next phase starts.
@@ -75,7 +75,7 @@ A phase may move to `APPROVED` only after its specification, dependencies, accep
 | [Design system](02-architecture/DESIGN-SYSTEM.md) | DRAFT | TPM | 0.1 | 2026-12-09 |
 | [Security and privacy](03-cross-cutting/SECURITY-PRIVACY.md) | DRAFT | TBD | 0.1 | 2026-12-04 |
 | [Reporting and exports](03-cross-cutting/REPORTING-EXPORTS.md) | DRAFT | TBD | 0.1 | 2026-12-04 |
-| [Role matrix and owners](04-modules/ROLE-MATRIX-AND-OWNERS.md) | DRAFT | TPM | 0.1 | 2026-12-09 |
+| [Role matrix and owners](04-modules/ROLE-MATRIX-AND-OWNERS.md) | DRAFT | TPM | 0.2 | 2026-12-09 |
 | [User and Role Management](04-modules/USER-ROLE-MANAGEMENT.md) | DRAFT | TPM | 0.1 | 2026-12-04 |
 | [Operating model](07-operations/OPERATING-MODEL.md) | DRAFT | TBD | 0.1 | 2026-12-04 |
 | [ADR template](templates/ADR.md) | DRAFT | TBD | 0.1 | YYYY-MM-DD |
@@ -92,7 +92,8 @@ The following must be answered before implementation-ready specifications are wr
 - MVP scope, success criteria, and approved phase order.
 - Personas, teams, roles, permissions, approval authorities, and named owners (draft captured in [Role matrix and owners](04-modules/ROLE-MATRIX-AND-OWNERS.md)).
 - Technology stack baseline is `PROPOSED` in [ADR-001](02-architecture/ADR-001-technology-stack.md) and pending TPM approval; remaining stack/tooling items are tracked as `OPEN` decisions in that ADR.
-- Final 2FA provider, recovery, session, device, and account lifecycle rules. Earlier approved non-production phases may use a documented temporary authentication method.
+- Phase 1 two-step verification rules: password + email OTP, including recovery, lockout, session rules, and audit events (values to be confirmed by the TPM).
+- Later providers (phase number OPEN): Microsoft sign-in and/or a third-party OTP provider.
 - Authentication rollout order: credential/local auth first, OTP auth second, and Google/Microsoft/SAML or other SSO later.
 - Exact environment promotion order, including the requested stage/dev sequence and the production-like dev environment definition.
 - GST jurisdiction, currency, fiscal year, invoice numbering, tax, payment, and credit-note rules.

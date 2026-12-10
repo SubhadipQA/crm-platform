@@ -10,7 +10,7 @@ Last reviewed: 2026-12-04
 - Two-step verification is required for every production login.
 - TPM decision (Phase 1): login uses email + password (first factor) plus an OTP sent to the user's email (second factor).
 - Later phases may introduce Microsoft sign-in and/or a third-party OTP provider (phase number is OPEN).
-- Earlier non-production phases may use a documented temporary authentication method with restricted access and no production data.
+- Non-production environments must still use restricted access and must not use production data.
 - Access must follow least privilege and module-wise authorization.
 - Every privileged, security-sensitive, financial, assignment, and status-changing action must be auditable.
 - Secrets and credentials must be stored outside source control.

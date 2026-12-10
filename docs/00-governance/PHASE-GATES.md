@@ -47,8 +47,10 @@ Note: Sign-off is recorded at `PASSED` (after `PUBLISHED`), as defined in the ga
 
 Only one phase may be `ACTIVE`. A later phase cannot enter implementation while the current phase is incomplete, untested, or unpublished. Any exception requires a written TPM decision and a documented impact assessment.
 
-## Final 2FA Integration Gate
+## Phase 1 Two-Step Verification Baseline
 
-The account and role phase may be built and tested without the third-party 2FA provider integration. The final production release remains blocked until the cross-module 2FA integration is configured, security-tested, and signed off.
+Phase 1 decision: login uses email + password (first factor) plus an OTP sent to the user's email (second factor).
 
-The final gate must verify provider configuration through approved secret management, enrollment, recovery, lockout, session behavior, administrator reset, audit events, failure handling, and proof that production login cannot bypass 2FA. This gate is an integration milestone, not permission to skip 2FA.
+Later providers (phase number OPEN): Microsoft sign-in and/or a third-party OTP provider.
+
+The production release remains blocked until the approved Phase 1 login + email OTP flow has been security-tested and the required test evidence and sign-off are recorded.
