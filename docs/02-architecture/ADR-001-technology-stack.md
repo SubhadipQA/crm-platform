@@ -105,43 +105,47 @@ Each item below is intentionally unresolved. The recommendation is not an approv
 
 #### Database access layer and migrations: Prisma vs Drizzle
 
-**Status:** OPEN.
+**Status:** CONFIRMED (TPM).
 
-**Recommendation:** OPEN; compare Drizzle and Prisma against the module-boundary, migration, transaction, reporting, and AI-agent-maintainability requirements before Phase 1 approval.
+**Recommendation:** Prisma.
 
-**Alternatives:** Drizzle or Prisma.
+**Alternatives:** Drizzle.
 
-**Trade-offs:** Prisma may provide a higher-level generated client and clear schema workflow, while Drizzle may provide more direct SQL-like control and a lighter abstraction. The decision must evaluate migration review and rollback behavior, transaction support, PostgreSQL feature access, generated types, query transparency, reporting queries, seed data, test isolation, and enforcement of module data ownership. Migrations must be tracked in Git.
+**Trade-offs:** Prisma provides a higher-level generated client and a structured workflow that can help a small team and AI agents keep migrations and database access consistent. Drizzle can be closer to SQL and more explicit, but may require more manual consistency across modules. Migrations must be tracked in Git.
 
 #### Background jobs and scheduled reminders: pg-boss vs BullMQ with Redis vs Graphile Worker
 
-**Status:** OPEN.
+**Status:** CONFIRMED (TPM).
 
-**Recommendation:** Open; prefer the option that keeps early operations simple and uses the selected PostgreSQL and hosting model without introducing an unnecessary second infrastructure dependency.
+**Recommendation:** pg-boss.
 
-**Alternatives:** pg-boss, BullMQ with Redis, or Graphile Worker.
+**Alternatives:** BullMQ with Redis, or Graphile Worker.
 
-**Trade-offs:** pg-boss uses PostgreSQL as the job store, which may reduce infrastructure for an early internal system. BullMQ is commonly paired with Redis and may offer a strong queueing model for higher-throughput or more independent job workloads, but it introduces a second datastore dependency. Graphile Worker also uses PostgreSQL, but requires alignment with the chosen schema, connection management, migration approach, and operational model. The decision must cover retries, idempotency, delayed jobs, recurring reminders, failure inspection, concurrency, observability, recovery, operational ownership, and whether an additional datastore is acceptable.
+**Trade-offs:** pg-boss uses PostgreSQL as the job store, which reduces infrastructure dependencies and keeps jobs within the same operational boundary as the database. It requires a worker process that stays running to execute jobs. BullMQ introduces Redis as a second datastore dependency. Graphile Worker also uses PostgreSQL but requires alignment with schema and connection management.
+
+Notes:
+
+- pg-boss workers need a process that keeps running.
 
 #### Managed PostgreSQL provider and region
 
-**Status:** OPEN.
+**Status:** PARTIALLY CONFIRMED (TPM).
 
-**Recommendation:** OPEN; decide provider and region only after data location requirements, backup expectations, and operational ownership are defined.
+**Recommendation:** CONFIRMED (TPM): final production target is GCP (production only). Region proposal: `asia-south1` (Mumbai) is OPEN pending TPM confirmation.
 
-**Alternatives:** AWS RDS, Google Cloud SQL, Neon, Supabase, or another managed PostgreSQL provider.
+**Alternatives:** Another GCP region, or another managed PostgreSQL provider if the TPM revisits the final production target.
 
-**Trade-offs:** Providers vary in operational burden, regional availability, connectivity, observability, maintenance windows, and backup and point-in-time recovery capabilities. The decision must define data location requirements, backup frequency and retention, point-in-time recovery needs, and how the job queue connects (including whether the job runner uses a direct database connection). The application must use standard PostgreSQL features to avoid provider lock-in and must not rely on provider-specific authentication features.
+**Trade-offs:** A single final production target clarifies operational assumptions, but region choice must align with data location and latency requirements. Until the final production release, development and testing run locally and do not require any GCP setup.
 
 #### File storage for CVs, invoice PDFs, and uploads
 
-**Status:** OPEN.
+**Status:** CONFIRMED (TPM).
 
-**Recommendation:** OPEN; store files in a dedicated storage system with file metadata and access control references stored in PostgreSQL.
+**Recommendation:** Object storage for files, abstracted so local storage and Cloud Storage can both be used.
 
-**Alternatives:** Object storage or server disk.
+**Alternatives:** Server disk only.
 
-**Trade-offs:** Object storage can provide durability, scalable retrieval, and controlled access patterns, but requires integration and careful access control. Server disk can simplify early development but complicates scaling, backups, retention, and multi-instance hosting. The decision must align with the security and privacy baseline for controlled access to CVs and invoices, retention rules, audit events for access where required, and environment separation.
+**Trade-offs:** Object storage provides durability and a clear access boundary in production, while an abstraction allows local development to use local storage without requiring any cloud setup before the final production release. Server disk only simplifies local-only setups but makes production storage and environment separation harder.
 
 #### Two-step verification approach
 
@@ -192,7 +196,7 @@ TPM decision required: pick one Phase 1 option, and confirm whether Phase 1 must
 
 **Status:** OPEN.
 
-**Recommendation:** Open; select a library or service after invoice layout, deployment, font embedding (must support the rupee sign `₹`), security, and operational requirements are defined.
+**Recommendation:** PROPOSED (TPM approval required): select a library or service after invoice layout, font embedding (must support the rupee sign `₹`), security, and operational requirements are defined.
 
 **Alternatives:** A Node.js PDF library, HTML-to-PDF rendering, or an approved external PDF service through the Integration Gateway.
 
@@ -202,7 +206,7 @@ TPM decision required: pick one Phase 1 option, and confirm whether Phase 1 must
 
 **Status:** OPEN.
 
-**Recommendation:** Open; select libraries that preserve permission filtering, stable column definitions, safe escaping, date/time semantics, and acceptable memory behavior for approved export limits.
+**Recommendation:** PROPOSED (TPM approval required): select libraries that preserve permission filtering, stable column definitions, safe escaping, date/time semantics, and acceptable memory behavior for approved export limits.
 
 **Alternatives:** Separate Node.js libraries for CSV and Excel, a single library supporting both, or a controlled export service through the Integration Gateway.
 
@@ -212,7 +216,11 @@ TPM decision required: pick one Phase 1 option, and confirm whether Phase 1 must
 
 **Status:** OPEN.
 
-**Recommendation:** OPEN; use an approved email provider through the Integration Gateway after provider, delivery, and operational requirements are decided.
+**Recommendation:** PROPOSED (TPM approval required): select an email-sending tool/provider that supports Phase 1 email OTP and later production delivery requirements.
+
+Notes:
+
+- Outbound SMTP may be restricted on GCP depending on the environment and network configuration.
 
 **Alternatives:** SMTP or a transactional email service.
 
@@ -222,21 +230,43 @@ TPM decision required: pick one Phase 1 option, and confirm whether Phase 1 must
 
 **Status:** OPEN.
 
-**Recommendation:** Open; use one coherent toolchain covering unit tests, API/integration tests, and browser end-to-end tests, with the final tools selected before Phase 1 approval.
+**Recommendation:** PROPOSED (TPM approval required): use one coherent toolchain covering unit tests, API/integration tests, and browser end-to-end tests.
 
-**Alternatives:** Node.js-native unit and API tooling plus a browser automation tool, or another toolchain proposed by the technical owner.
+**Alternatives:** Pick different tools per layer.
 
-**Trade-offs:** A small consistent toolchain reduces setup and maintenance for a new team and makes AI-generated tests easier to review. Specialized tools may provide stronger fixtures, browser coverage, API assertions, or reporting but increase dependencies and conventions. The decision must specify unit, API/integration, permission/security, contract, migration, end-to-end, and regression coverage, along with CI execution, test data isolation, environment requirements, evidence retention, and ownership.
+**Trade-offs:** A small consistent toolchain reduces setup and maintenance and makes AI-generated tests easier to review. Specialized tools may provide stronger fixtures, browser coverage, API assertions, or reporting but increase dependencies and conventions.
+
+Proposed shortlist (not confirmed):
+
+- Unit: Vitest or Jest.
+- API/integration: Supertest (Express) plus the chosen unit runner.
+- End-to-end: Playwright.
 
 #### Hosting and environments
 
 **Status:** OPEN.
 
-**Recommendation:** Open; choose hosting and environment arrangements only after operational ownership, data protection, deployment, backups, observability, access control, and environment-promotion requirements are defined.
+**Recommendation:** CONFIRMED (TPM): until the final production release, all development and testing runs locally; no GCP setup is required before then.
 
-**Alternatives:** A managed application platform, managed virtual machines or containers, or another hosting model approved by the TPM. The specific provider and service are not selected.
+**Alternatives:** Setting up shared hosted dev/staging before the final production release.
 
-**Trade-offs:** A managed platform can reduce infrastructure administration and support faster delivery. Virtual machines or containers can provide more control over networking, runtime, and deployment but require more operational work. The final choice must define development, test, staging or production-like development, and production environments; database hosting; secret management; backup and recovery; logs and monitoring; deployment and rollback; network boundaries; data residency; access controls; and the exact promotion order. No provider, region, price, or environment topology is assumed.
+**Trade-offs:** Local-only development and testing avoids early cloud setup and reduces operational overhead, but requires discipline around environment parity and production readiness checks later.
+
+**OPEN (TPM decision later, at build start):** how the local environment runs (for example Docker), local secrets handling, and the local mail-capture tool.
+
+### PUBLISHED Meaning While Local-Only (PROPOSED)
+
+PROPOSED (TPM approval required): while only local environments are available, `PUBLISHED` means the phase has been deployed to the approved local target environment used for acceptance testing (the "approved target" for the current phase). Recommend treating the approved local environment as the target until the final GCP production release.
+
+### Final Production-Readiness Checklist (PROPOSED)
+
+PROPOSED (TPM approval required): before the final GCP production release, require a documented checklist including:
+
+- GCP deployment plan and rollback.
+- Real email provider tested in a production-like environment.
+- Secrets stored in Secret Manager (or equivalent), not local files.
+- Backups and point-in-time recovery verified.
+- Production login gate: password + email OTP verified with test evidence.
 
 ## Consequences
 
@@ -290,14 +320,14 @@ Each phase must remain independently specified, tested, published, and signed of
 - Confirm TypeScript or plain JavaScript.
 - Confirm Zod or Joi and the shared-schema strategy across frontend and backend.
 - Confirm React with Vite or Next.js and the frontend delivery model.
-- Confirm Prisma or Drizzle, migration ownership, transaction conventions, and module data-access boundaries.
-- Confirm pg-boss, BullMQ with Redis, or Graphile Worker, including retry, scheduling, failure handling, and operational ownership.
+- Confirm Prisma, migration ownership, transaction conventions, and module data-access boundaries.
+- Confirm pg-boss, including retry, scheduling, failure handling, and operational ownership.
 - Confirm the managed PostgreSQL provider and region, data location requirements, backup and point-in-time recovery requirements, and connectivity model (including job runner connectivity).
-- Confirm file storage (object storage vs server disk), metadata ownership in PostgreSQL, access control, and retention approach for CVs, invoice PDFs, and uploads.
+- Confirm file storage: object storage abstraction (local + Cloud Storage), metadata ownership in PostgreSQL, access control, and retention approach for CVs, invoice PDFs, and uploads.
 - Confirm the two-step verification method for Phase 1 (password + email OTP) and confirm later provider phase number and approach.
-- Confirm PDF generation, Excel/CSV, and email tools or providers, including gateway boundaries and failure handling.
-- Confirm unit, API/integration, and browser end-to-end testing tools and required evidence.
-- Confirm hosting, environment topology, access controls, deployment, rollback, backup, recovery, monitoring, data protection, and promotion order without assuming a provider.
+- Confirm PDF generation, Excel/CSV, and email tools or providers (PROPOSED shortlist pending TPM approval).
+- Confirm unit, API/integration, and browser end-to-end testing tools and required evidence (PROPOSED shortlist pending TPM approval).
+- Confirm hosting and environments: local-only until final production release; define what `PUBLISHED` means while local-only (PROPOSED).
 - Confirm the Phase 1 specification, dependencies, acceptance criteria, test scenarios, and sign-off responsibilities.
 - Confirm the module boundary rules, shared infrastructure ownership, API and schema versioning rules, and PostgreSQL migration review process.
 
@@ -305,13 +335,13 @@ Each phase must remain independently specified, tested, published, and signed of
 
 The decisions below are still required. This section lists a recommendation and the key trade-off, but does not choose on the TPM's behalf.
 
-- **Database access layer: Prisma vs Drizzle.** Recommendation: prefer the option that makes module boundaries and migration review easiest for a small team and AI-assisted development. Trade-off: Prisma can be higher-level and convention-driven; Drizzle can be closer to SQL and more explicit.
-- **Job queue: pg-boss vs BullMQ (Redis) vs Graphile Worker.** Recommendation: prefer a PostgreSQL-backed option unless Redis is already an accepted dependency. Trade-off: Redis queues can be strong but add infrastructure; Postgres-backed queues reduce infrastructure but require careful DB load planning.
-- **Hosting and environments.** Recommendation: choose the simplest hosting model that still supports environment separation, secrets, auditability, rollback, and backups. Trade-off: managed platforms reduce ops work but can constrain networking/runtime control.
-- **Managed PostgreSQL provider + region.** Recommendation: choose a provider/region that satisfies data location requirements and supports backups + point-in-time recovery. Trade-off: providers differ in operational control, connectivity, and maturity; avoid provider lock-in by using standard Postgres features.
-- **File storage: object storage vs server disk.** Recommendation: object storage for durability and environment separation. Trade-off: server disk can be simpler early but complicates scaling, backups, and multi-instance hosting.
-- **Testing tools (unit/API/E2E).** Recommendation: pick one coherent toolchain that the team can run locally and in CI with stable fixtures. Trade-off: specialized tools can be stronger but increase conventions and maintenance.
-- **PDF, Excel/CSV, and email tools/providers.** Recommendation: pick tools that meet audit, permission, and rupee-font requirements with predictable operational behavior. Trade-off: in-process libraries reduce dependencies but can increase runtime complexity; external services add provider risk and secret management.
+- **Database access layer: Prisma vs Drizzle.** Status: CONFIRMED (TPM): Prisma.
+- **Job queue: pg-boss vs BullMQ (Redis) vs Graphile Worker.** Status: CONFIRMED (TPM): pg-boss.
+- **Hosting and environments.** Status: CONFIRMED (TPM): local-only dev/test until final production release; no GCP setup before then. OPEN (TPM later at build start): local runtime approach, local secrets handling, and local mail-capture tool.
+- **Managed PostgreSQL provider + region.** Status: PARTIALLY CONFIRMED (TPM): final production target is GCP. Region: `asia-south1` (Mumbai) is OPEN.
+- **File storage.** Status: CONFIRMED (TPM): object storage abstraction (local + Cloud Storage).
+- **Testing tools (unit/API/E2E).** Status: PROPOSED (TPM approval required): shortlist in this ADR.
+- **PDF, Excel/CSV, and email tools/providers.** Status: PROPOSED (TPM approval required): tool selection still pending.
 
 Owners the TPM must name (OPEN):
 
